@@ -141,7 +141,6 @@ private:
 		}
 		else {
 			// Get required extensions, which are required by GLFW, and add the debug utils extension if validation layers are enabled
-			auto extensions = getRequiredExtensions();
 			createInfo.enabledExtensionCount = static_cast<uint32_t>(extensions.size());
 			createInfo.ppEnabledExtensionNames = extensions.data();
 		}
@@ -217,6 +216,7 @@ private:
 
 		return true;
 	}
+
 	static VKAPI_ATTR VkBool32 VKAPI_CALL debugCallback(
 		VkDebugUtilsMessageSeverityFlagBitsEXT messageSeverity,
 		VkDebugUtilsMessageTypeFlagsEXT messageType,
